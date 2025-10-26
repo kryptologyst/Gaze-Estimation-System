@@ -1,0 +1,67 @@
+# Configuration file for Gaze Estimation System
+# This file contains all configurable parameters for the system
+
+# Model Configuration
+model:
+  # Face detection model
+  face_detector: "dlib"  # Options: "dlib", "mediapipe", "opencv"
+  
+  # Landmark predictor path
+  landmark_predictor_path: "models/shape_predictor_68_face_landmarks.dat"
+  
+  # Gaze estimation method
+  gaze_method: "pupil_position"  # Options: "pupil_position", "cnn", "transformer"
+  
+  # Eye landmark indices for 68-point model
+  left_eye_indices: [36, 37, 38, 39, 40, 41]
+  right_eye_indices: [42, 43, 44, 45, 46, 47]
+
+# Camera Configuration
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+
+# Gaze Detection Parameters
+gaze_detection:
+  # Threshold values for pupil position detection
+  left_threshold: 0.35
+  right_threshold: 0.65
+  
+  # Binary threshold for eye image processing
+  binary_threshold: 70
+  
+  # Minimum contour area for pupil detection
+  min_contour_area: 10
+
+# UI Configuration
+ui:
+  # Display settings
+  show_eye_regions: true
+  show_gaze_direction: true
+  font_scale: 1.0
+  font_thickness: 2
+  
+  # Colors (BGR format)
+  eye_region_color: [255, 0, 0]  # Blue
+  gaze_text_color: [0, 255, 0]   # Green
+  uncertain_color: [0, 0, 255]    # Red
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/gaze_estimation.log"
+  max_file_size: "10MB"
+  backup_count: 5
+
+# Performance Configuration
+performance:
+  # Enable GPU acceleration if available
+  use_gpu: false
+  
+  # Frame processing optimization
+  skip_frames: 0  # Process every nth frame
+  
+  # Memory management
+  max_faces: 5
